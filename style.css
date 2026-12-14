@@ -1,0 +1,627 @@
+/* ============================================================
+   ECLIPSE TRACKLIST — STYLESHEET
+   ============================================================ */
+
+/* ---------- 1. CSS VARIABLES ---------- */
+:root {
+    --color-bg: #895368;
+    --color-card: #ffffff;
+    --color-text: #333333;
+    --color-muted: #999999;
+    --color-light: #bbbbbb;
+    --color-primary: #c0392b;
+    --color-accent: #5b9bd5;
+    --color-spotify: #1DB954;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-pill: 24px;
+    --transition: 0.3s ease;
+}
+
+/* ---------- 2. RESET & BASE ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--color-bg);
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.4) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(240,235,225,0.5) 0%, transparent 50%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-body);
+    padding: 20px;
+    color: var(--color-text);
+}
+
+/* ---------- 3. CARD CONTAINER ---------- */
+.card {
+    background: var(--color-card);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    max-width: 900px;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* ---------- 4. TOP NAVIGATION ---------- */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 28px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.logo {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    transition: color var(--transition);
+}
+
+.nav-links a:hover { color: var(--color-text); }
+.nav-links a.active { color: var(--color-accent); }
+
+/* ---------- 5. MAIN LAYOUT ---------- */
+.main-content {
+    display: flex;
+    min-height: 420px;
+}
+
+/* ---------- 6. VINYL SECTION ---------- */
+.vinyl-section {
+    width: 340px;
+    min-width: 340px;
+    position: relative;
+    background: linear-gradient(135deg, #fafafa 0%, #f5f3ef 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.vinyl-container {
+    position: relative;
+    width: 320px;
+    height: 320px;
+}
+
+.vinyl-record {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center,
+        #1a1a1a 0%, #1a1a1a 18%,
+        #2a2a2a 18.5%, #1a1a1a 19%,
+        #222 25%, #1a1a1a 26%,
+        #2a2a2a 30%, #1a1a1a 31%,
+        #222 38%, #1a1a1a 39%,
+        #2a2a2a 44%, #1a1a1a 45%,
+        #222 52%, #1a1a1a 53%,
+        #2a2a2a 60%, #1a1a1a 61%,
+        #222 68%, #1a1a1a 69%,
+        #2a2a2a 76%, #1a1a1a 77%,
+        #222 84%, #1a1a1a 85%,
+        #2a2a2a 92%, #1a1a1a 93%,
+        #222 100%
+    );
+    position: absolute;
+    left: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 30px rgba(0,0,0,0.3);
+    animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to   { transform: translateY(-50%) rotate(360deg); }
+}
+
+.vinyl-label {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #fff;
+    position: absolute;
+    left: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 24px;
+}
+
+.bars span {
+    display: block;
+    width: 3px;
+    background: var(--color-primary);
+    border-radius: 1px;
+    animation: barAnim 1s ease-in-out infinite;
+}
+
+.bars span:nth-child(1) { height: 10px; animation-delay: 0s; }
+.bars span:nth-child(2) { height: 18px; animation-delay: 0.15s; }
+.bars span:nth-child(3) { height: 14px; animation-delay: 0.3s; }
+.bars span:nth-child(4) { height: 22px; animation-delay: 0.45s; }
+.bars span:nth-child(5) { height: 8px;  animation-delay: 0.6s; }
+
+@keyframes barAnim {
+    0%, 100% { transform: scaleY(1); }
+    50%      { transform: scaleY(0.4); }
+}
+
+.vinyl-progress-ring {
+    position: absolute;
+    left: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 320px;
+    height: 320px;
+    z-index: 1;
+}
+
+.vinyl-progress-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-bg {
+    fill: none;
+    stroke: #e8e4df;
+    stroke-width: 2;
+}
+
+.progress-fill {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 2;
+    stroke-dasharray: 974;
+    stroke-dashoffset: 974;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.now-playing {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.85);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    z-index: 3;
+    max-width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.time-display {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-muted);
+    letter-spacing: 1px;
+}
+
+/* ---------- 7. TRACKLIST SECTION ---------- */
+.tracklist-section {
+    flex: 1;
+    padding: 30px 36px;
+    display: flex;
+    flex-direction: column;
+}
+
+.album-art-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.eclipse-logo {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 52px;
+    color: #222;
+    position: relative;
+    display: inline-block;
+}
+
+.eclipse-logo::before,
+.eclipse-logo::after {
+    content: '✦';
+    position: absolute;
+    font-size: 16px;
+    color: var(--color-muted);
+}
+
+.eclipse-logo::before { top: -5px; right: -25px; }
+.eclipse-logo::after  { bottom: 5px; left: -20px; }
+
+.album-info {
+    text-align: center;
+    font-size: 11px;
+    color: var(--color-muted);
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    font-family: var(--font-mono);
+}
+
+.popular-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.track-list {
+    list-style: none;
+}
+
+.track-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition);
+    text-decoration: none;
+    color: inherit;
+    margin-bottom: 4px;
+}
+
+.track-item:hover {
+    background: #f8f7f4;
+    transform: translateX(4px);
+}
+
+.track-item:hover .track-number { color: var(--color-primary); }
+.track-item:hover .track-thumb  { transform: scale(1.05); }
+.track-item:hover .spotify-icon { opacity: 1; }
+
+.track-item.active {
+    background: #fef5f4;
+    border-left: 3px solid var(--color-primary);
+}
+
+.track-item.active .track-number { color: var(--color-primary); font-weight: 700; }
+
+.track-number {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-light);
+    width: 30px;
+    flex-shrink: 0;
+    transition: color var(--transition);
+}
+
+.track-thumb {
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    margin-right: 14px;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+    background: #e8e4df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.track-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
+.track-thumb .fallback-emoji {
+    position: absolute;
+    font-size: 18px;
+    z-index: 1;
+}
+
+.track-info { flex: 1; }
+
+.track-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+}
+
+.track-artist {
+    font-size: 10px;
+    color: var(--color-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+    font-family: var(--font-mono);
+}
+
+.track-duration {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-muted);
+    flex-shrink: 0;
+    margin-left: 16px;
+}
+
+.spotify-icon {
+    margin-left: 8px;
+    opacity: 0;
+    transition: opacity var(--transition);
+    color: var(--color-spotify);
+    font-size: 16px;
+}
+
+/* ---------- 8. SPOTIFY EMBED PLAYER ---------- */
+.spotify-embed {
+    margin-top: 20px;
+    padding: 16px;
+    background: linear-gradient(135deg, #f8f7f4 0%, #f0ede8 100%);
+    border-radius: var(--radius-lg);
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.spotify-embed iframe {
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    display: block;
+    width: 100%;
+}
+
+.embed-placeholder {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-light);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.embed-footer {
+    margin-top: 10px;
+    text-align: right;
+}
+
+.open-spotify-btn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-spotify);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color var(--transition);
+}
+
+.open-spotify-btn:hover {
+    color: #17a348;
+    text-decoration: underline;
+}
+
+/* ---------- 9. BUTTONS ---------- */
+.buttons-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.btn {
+    padding: 10px 24px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all var(--transition);
+    border: none;
+    font-family: var(--font-body);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1.5px solid #ccc;
+    color: #888;
+}
+
+.btn-outline:hover {
+    border-color: #999;
+    color: #555;
+}
+
+.btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #4a8bc5;
+    transform: translateY(-1px);
+}
+
+/* ---------- 10. FOOTER ---------- */
+.footer {
+    text-align: center;
+    padding: 24px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--color-light);
+    letter-spacing: 2px;
+}
+
+/* ============================================================
+   11. RESPONSIVE — YANG DI-FIX
+   ============================================================ */
+
+/* HOVER effect HANYA untuk mouse (PC/laptop).
+   Di HP, hover nyangkut — makanya dipisah pakai @media (hover: hover) */
+@media (hover: hover) and (pointer: fine) {
+    .track-item:hover {
+        background: #f8f7f4;
+        transform: translateX(4px);
+    }
+    .track-item:hover .track-number { color: var(--color-primary); }
+    .track-item:hover .track-thumb  { transform: scale(1.05); }
+    .track-item:hover .spotify-icon { opacity: 1; }
+
+    .btn-outline:hover { border-color: #999; color: #555; }
+    .btn-primary:hover { background: #4a8bc5; transform: translateY(-1px); }
+}
+
+/* Feedback tap untuk HP (muncul saat jari ngetap) */
+.track-item:active {
+    background: #fef5f4;
+    transform: scale(0.99);
+}
+
+/* TABLET & HP BESAR (≤768px) */
+@media (max-width: 768px) {
+    body { padding: 12px; }
+
+    .card { border-radius: 8px; }
+
+    .main-content { flex-direction: column; }
+
+    /* VINYL: di-center, gak geser kiri lagi */
+    .vinyl-section {
+        width: 100%;
+        min-width: unset;
+        min-height: 260px;
+        padding: 24px 0;
+    }
+
+    .vinyl-container {
+        width: 260px;
+        height: 260px;
+        margin: 0 auto;
+    }
+
+    .vinyl-record,
+    .vinyl-progress-ring {
+        width: 260px;
+        height: 260px;
+        left: 0;                     /* ⛔ FIX: hapus left negatif */
+        top: 0;
+        transform: none;             /* ⛔ FIX: hapus translateY */
+    }
+
+    .vinyl-record {
+        animation: spin-center 8s linear infinite;
+    }
+
+    @keyframes spin-center {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+    }
+
+    .vinyl-label {
+        width: 70px;
+        height: 70px;
+        left: 50%;                   /* ⛔ FIX: center pakai 50% */
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .now-playing { font-size: 10px; padding: 7px 14px; bottom: 50px; }
+    .time-display { bottom: 16px; font-size: 10px; }
+
+    /* NAV: kurangi spacing biar gak kepotong */
+    .top-nav { padding: 12px 16px; }
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 10px; letter-spacing: 1px; }
+
+    /* TRACKLIST */
+    .tracklist-section { padding: 20px 18px; }
+    .eclipse-logo { font-size: 40px; }
+    .album-info { font-size: 10px; }
+
+    .track-item { padding: 10px 8px; }
+    .track-thumb { width: 40px; height: 40px; margin-right: 10px; }
+
+    /* Sembunyikan icon spotify di HP (gak ada hover) */
+    .spotify-icon { display: none; }
+
+    /* Tombol full-width biar gampang di-tap */
+    .buttons-row { flex-direction: column; gap: 8px; }
+    .btn { width: 100%; padding: 12px; text-align: center; }
+}
+
+/* HP KECIL (≤480px) */
+@media (max-width: 480px) {
+    body { padding: 8px; }
+
+    .nav-links a { font-size: 9px; letter-spacing: 0.5px; }
+
+    .vinyl-container { width: 240px; height: 240px; }
+    .vinyl-record,
+    .vinyl-progress-ring { width: 240px; height: 240px; }
+    .vinyl-label { width: 64px; height: 64px; }
+
+    .eclipse-logo { font-size: 34px; }
+
+    .track-title { font-size: 11px; letter-spacing: 0.5px; }
+    .track-artist { font-size: 9px; }
+    .track-duration { font-size: 10px; margin-left: 6px; }
+    .track-number { width: 24px; font-size: 11px; }
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Songscip</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card">
+        <!-- ===== TOP NAVIGATION ===== -->
+        <nav class="top-nav">
+            <div class="logo">Cipa</div>
+            <div class="nav-links">
+               
+                <a href="#" class="active">⡞⠳⣄⣀⣠⠞⢷ ֹ۪</a>
+            </div>
+        </nav>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <div class="main-content">
+
+            <!-- --- Vinyl Player (kiri) --- -->
+            <section class="vinyl-section" id="vinylSection">
+                <div class="vinyl-container">
+                    <div class="vinyl-progress-ring">
+                        <svg viewBox="0 0 320 320">
+                            <circle class="progress-bg" cx="160" cy="160" r="155"/>
+                            <circle class="progress-fill" id="progressFill" cx="160" cy="160" r="155"/>
+                        </svg>
+                    </div>
+                    <div class="vinyl-record" id="vinylRecord"></div>
+                    <div class="vinyl-label">
+                        <div class="bars" id="eqBars">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="now-playing" id="nowPlaying">— PILIH LAGU —</div>
+                <div class="time-display" id="timeDisplay">0:00 / 0:00</div>
+            </section>
+
+            <!-- --- Tracklist (kanan) --- -->
+            <section class="tracklist-section">
+                <div class="album-art-title">
+                    <div class="eclipse-logo">Cippy</div>
+                </div>
+                <div class="album-info">
+                    Oh, Hello >-< &nbsp;/&nbsp;  @syifacv
+                </div>
+
+                <div class="popular-label">How i'm feeling today</div>
+
+                <!-- 
+                    ⚠️ CARA GANTI LINK SPOTIFY:
+                    1. Buka Spotify → cari lagu → klik "..." → Bagikan → Salin tautan
+                    2. Dari URL "https://open.spotify.com/track/XXXXXX?si=..."
+                    3. Ambil bagian XXXXXX (setelah /track/ dan sebelum ?)
+                    4. Tempel ke atribut data-track-id di bawah
+                -->
+                <ul class="track-list" id="trackList">
+                    <li>
+                        <a href="#" class="track-item"
+                           data-track="01"
+                           data-title="Dirimu Yang Dulu"
+                           data-duration="4:00"
+                           data-track-id="4NTJKqpoAlTG3RcPB3y4C7">
+                            <span class="track-number">01</span>
+                           <div class="track-thumb track-thumb-1">
+    <span class="fallback-emoji">🎵</span>
+    <img src="images/01.jpg" alt="Dirimu Yang Dulu" onerror="this.style.display='none'">
+</div>
+                            <div class="track-info">
+                                <div class="track-title">Dirimu Yang Dulu</div>
+                                <div class="track-artist">Anggis Devaki</div>
+                            </div>
+                            <span class="track-duration">4:00</span>
+                            <span class="spotify-icon">▶</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="track-item"
+                           data-track="02"
+                           data-title="I Don't Love You"
+                           data-duration="3:58"
+                           data-track-id="4RAOI1etsgbh5NP3T5R8rN">
+                            <span class="track-number">02</span>
+                          <div class="track-thumb track-thumb-2">
+    <span class="fallback-emoji">🍇</span>
+    <img src="images/02.jpg" alt="I Don't Love You" onerror="this.style.display='none'">
+</div>
+                            <div class="track-info">
+                                <div class="track-title">I Don't Love You</div>
+                                <div class="track-artist">My Chemical Romance</div>
+                            </div>
+                            <span class="track-duration">3:58</span>
+                            <span class="spotify-icon">▶</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="track-item"
+                           data-track="03"
+                           data-title="Separuh Aku"
+                           data-duration="4:26"
+                           data-track-id="4sJmv194lQKWjytpaxH1Vj">
+                            <span class="track-number">03</span>
+                            <div class="track-thumb track-thumb-3">
+    <span class="fallback-emoji">🧜‍♀️</span>
+    <img src="images/03.jpg" alt="Separuh Aku" onerror="this.style.display='none'">
+</div>
+                            <div class="track-info">
+                                <div class="track-title">Separuh Aku</div>
+                                <div class="track-artist">Noah</div>
+                            </div>
+                            <span class="track-duration">4:26</span>
+                            <span class="spotify-icon">▶</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="track-item"
+                           data-track="04"
+                           data-title="Habits"
+                           data-duration="3:29"
+                           data-track-id="18AJRdgUoO9EYn11N7xzaT">
+                            <span class="track-number">04</span>
+                            <div class="track-thumb track-thumb-4">
+    <span class="fallback-emoji">💙</span>
+    <img src="images/04.jpg" alt="Habits" onerror="this.style.display='none'">
+</div>
+                            <div class="track-info">
+                                <div class="track-title">Habits</div>
+                                <div class="track-artist">Tove Lo</div>
+                            </div>
+                            <span class="track-duration">3:29</span>
+                            <span class="spotify-icon">▶</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- ===== SPOTIFY EMBED PLAYER ===== -->
+                <div class="spotify-embed" id="spotifyEmbed">
+                    <p class="embed-placeholder">🎧 Klik salah satu lagu untuk memutar</p>
+                </div>
+
+                <!-- ===== BUTTONS ===== -->
+                <div class="buttons-row">
+                    <button class="btn btn-outline" id="btnNext">Next One</button>
+                    <button class="btn btn-primary" id="btnMore">View More</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+ 
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
